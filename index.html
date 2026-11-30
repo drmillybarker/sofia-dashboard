@@ -34,6 +34,28 @@
   .card-times { font-size: 11px; color: #6b778c; border-top: 1px solid #eee; padding-top: 6px; }
   .add-list-btn { background: rgba(9,30,66,0.06); border: none; border-radius: 8px; padding: 10px 14px; min-width: 200px; flex-shrink: 0; text-align: left; color: #42526e; font-size: 14px; cursor: pointer; }
   .add-list-btn:hover { background: rgba(9,30,66,0.13); }
+  .layout { display: flex; gap: 16px; align-items: flex-start; }
+  .board-scroll { flex: 1; min-width: 0; overflow-x: auto; }
+  .board { display: flex; gap: 16px; align-items: flex-start; }
+  .sidebar { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px; }
+  .sidebar-card { background: white; border-radius: 8px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  .sidebar-card h2 { font-size: 13px; margin: 0; color: #42526e; text-transform: uppercase; letter-spacing: 0.4px; }
+  .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .range-switcher { display: flex; background: #ebecf0; border-radius: 6px; padding: 2px; }
+  .range-btn { border: none; background: transparent; font-size: 11px; padding: 3px 8px; border-radius: 5px; cursor: pointer; color: #5e6c84; }
+  .range-btn.active { background: white; color: #172b4d; box-shadow: 0 1px 2px rgba(0,0,0,0.2); font-weight: 600; }
+  .chart { display: flex; align-items: flex-end; gap: 2px; height: 100px; }
+  .bar { flex: 1; background: #4c9aff; border-radius: 2px 2px 0 0; min-height: 2px; }
+  .bar-empty { background: #dfe1e6; }
+  .log-card { max-height: 420px; overflow-y: auto; }
+  .log-list { margin-top: 10px; }
+  .log-row { padding: 8px 0; border-bottom: 1px solid #eee; }
+  .log-row:last-child { border-bottom: none; }
+  .log-row.failed .log-text { color: #d93025; }
+  .log-job { font-size: 11.5px; font-weight: 600; color: #42526e; }
+  .log-text { font-size: 12.5px; color: #44546f; margin: 2px 0; }
+  .log-when { font-size: 10.5px; color: #97a0af; }
+  .log-empty { font-size: 12.5px; color: #97a0af; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -41,9 +63,11 @@
     <img src="sofia-avatar.jpg" class="avatar" alt="Sofia">
     <h1>Sofia's Workload</h1>
   </div>
-  <div class="updated">Last updated: 30 Nov 2026, 17:27 UTC</div>
-  <div class="board">
-    
+  <div class="updated">Last updated: 30 Nov 2026, 17:32 UTC</div>
+  <div class="layout">
+    <div class="board-scroll">
+      <div class="board">
+        
         <div class="column" data-col="AgLand Business">
           <div class="column-header">
             <span class="list-title" contenteditable="true" spellcheck="false" title="Click to rename this list">AgLand Business</span>
@@ -152,8 +176,8 @@
                 <span class="schedule">every 120m</span>
               </div>
               <div class="card-times">
-                <div>Last run: 30 Nov 2026, 15:26 UTC</div>
-                <div>Next run: 30 Nov 2026, 17:26 UTC</div>
+                <div>Last run: 30 Nov 2026, 17:27 UTC</div>
+                <div>Next run: 30 Nov 2026, 19:27 UTC</div>
               </div>
             </div>
             <div class="card" draggable="true" data-id="d4bb2acbf468">
@@ -170,8 +194,131 @@
             </div>
           </div>
         </div>
-    <button class="add-list-btn" id="add-list-btn">+ Add a list</button>
+        <button class="add-list-btn" id="add-list-btn">+ Add a list</button>
+      </div>
+    </div>
+    
+        <div class="sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-header">
+              <h2>Activity</h2>
+              <div class="range-switcher">
+                <button class="range-btn active" data-range="7d">7d</button>
+                <button class="range-btn" data-range="28d">28d</button>
+                <button class="range-btn" data-range="all">All</button>
+              </div>
+            </div>
+            <div id="activity-chart" class="chart"></div>
+          </div>
+          <div class="sidebar-card log-card">
+            <h2>Recent Actions</h2>
+            <div class="log-list">
+              
+          <div class="log-row">
+            <div class="log-job">Heating - Ongoing Stay Checks</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 17:27</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Sofia Dashboard Publisher</div>
+            <div class="log-text"># Cron Job: Sofia Dashboard Publisher</div>
+            <div class="log-when">30 Nov, 16:37</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Overnight Checks</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 16:28</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Silent task triage (AgLand EA)</div>
+            <div class="log-text">The reordering is not working as expected via the API. This is a known limitation. Let me still document the actual state and note what I ac</div>
+            <div class="log-when">30 Nov, 16:04</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Ongoing Stay Checks</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 15:26</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Ongoing Stay Checks</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 15:24</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Check-out</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 14:42</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Check-in</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 14:42</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Silent task triage (AgLand EA)</div>
+            <div class="log-text">Perfect. The situation is clear and stable. The system state has not changed since the 12:00 UTC run. No new actionable items, no new emails</div>
+            <div class="log-when">30 Nov, 14:02</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Ongoing Stay Checks</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 13:25</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Silent task triage (AgLand EA)</div>
+            <div class="log-text">Perfect. The system is completely clean — no new actionable email, inbox is empty, all tasks have due dates. The email patterns returned err</div>
+            <div class="log-when">30 Nov, 12:01</div>
+          </div>
+          <div class="log-row failed">
+            <div class="log-job">Heating - Check-in</div>
+            <div class="log-text">[CRON_FAILURE]</div>
+            <div class="log-when">30 Nov, 12:01</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Ongoing Stay Checks</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 11:24</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Silent task triage (AgLand EA)</div>
+            <div class="log-text">Perfect. System state summary:</div>
+            <div class="log-when">30 Nov, 10:02</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Ongoing Stay Checks</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 09:23</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Check-out</div>
+            <div class="log-text">I don't have a direct shell execution tool available in this environment. Let me work with what I have — I'll use Python directly to call th</div>
+            <div class="log-when">30 Nov, 09:01</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Silent task triage (AgLand EA)</div>
+            <div class="log-text">Perfect. The system is in a good, stable state with no actionable items to pick up this run. Per the task-triage skill rules, when there's n</div>
+            <div class="log-when">30 Nov, 08:01</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">API billing-cycle spend watch</div>
+            <div class="log-text"># Cron Job: API billing-cycle spend watch</div>
+            <div class="log-when">30 Nov, 08:00</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Ongoing Stay Checks</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 07:22</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job">Heating - Ongoing Stay Checks</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 05:21</div>
+          </div>
+            </div>
+          </div>
+        </div>
   </div>
+  <script>window.__SOFIA_DAY_SERIES__ = [{"date": "02 Sep", "count": 0}, {"date": "03 Sep", "count": 0}, {"date": "04 Sep", "count": 0}, {"date": "05 Sep", "count": 0}, {"date": "06 Sep", "count": 0}, {"date": "07 Sep", "count": 0}, {"date": "08 Sep", "count": 0}, {"date": "09 Sep", "count": 0}, {"date": "10 Sep", "count": 0}, {"date": "11 Sep", "count": 0}, {"date": "12 Sep", "count": 0}, {"date": "13 Sep", "count": 0}, {"date": "14 Sep", "count": 0}, {"date": "15 Sep", "count": 0}, {"date": "16 Sep", "count": 0}, {"date": "17 Sep", "count": 0}, {"date": "18 Sep", "count": 0}, {"date": "19 Sep", "count": 0}, {"date": "20 Sep", "count": 0}, {"date": "21 Sep", "count": 0}, {"date": "22 Sep", "count": 0}, {"date": "23 Sep", "count": 0}, {"date": "24 Sep", "count": 0}, {"date": "25 Sep", "count": 0}, {"date": "26 Sep", "count": 0}, {"date": "27 Sep", "count": 0}, {"date": "28 Sep", "count": 0}, {"date": "29 Sep", "count": 0}, {"date": "30 Sep", "count": 0}, {"date": "01 Oct", "count": 0}, {"date": "02 Oct", "count": 0}, {"date": "03 Oct", "count": 0}, {"date": "04 Oct", "count": 0}, {"date": "05 Oct", "count": 0}, {"date": "06 Oct", "count": 0}, {"date": "07 Oct", "count": 0}, {"date": "08 Oct", "count": 0}, {"date": "09 Oct", "count": 0}, {"date": "10 Oct", "count": 0}, {"date": "11 Oct", "count": 0}, {"date": "12 Oct", "count": 0}, {"date": "13 Oct", "count": 0}, {"date": "14 Oct", "count": 0}, {"date": "15 Oct", "count": 0}, {"date": "16 Oct", "count": 0}, {"date": "17 Oct", "count": 0}, {"date": "18 Oct", "count": 0}, {"date": "19 Oct", "count": 0}, {"date": "20 Oct", "count": 0}, {"date": "21 Oct", "count": 0}, {"date": "22 Oct", "count": 0}, {"date": "23 Oct", "count": 0}, {"date": "24 Oct", "count": 0}, {"date": "25 Oct", "count": 0}, {"date": "26 Oct", "count": 0}, {"date": "27 Oct", "count": 0}, {"date": "28 Oct", "count": 0}, {"date": "29 Oct", "count": 0}, {"date": "30 Oct", "count": 0}, {"date": "31 Oct", "count": 0}, {"date": "01 Nov", "count": 0}, {"date": "02 Nov", "count": 0}, {"date": "03 Nov", "count": 0}, {"date": "04 Nov", "count": 0}, {"date": "05 Nov", "count": 0}, {"date": "06 Nov", "count": 0}, {"date": "07 Nov", "count": 0}, {"date": "08 Nov", "count": 0}, {"date": "09 Nov", "count": 0}, {"date": "10 Nov", "count": 0}, {"date": "11 Nov", "count": 0}, {"date": "12 Nov", "count": 0}, {"date": "13 Nov", "count": 0}, {"date": "14 Nov", "count": 0}, {"date": "15 Nov", "count": 0}, {"date": "16 Nov", "count": 0}, {"date": "17 Nov", "count": 0}, {"date": "18 Nov", "count": 0}, {"date": "19 Nov", "count": 0}, {"date": "20 Nov", "count": 0}, {"date": "21 Nov", "count": 0}, {"date": "22 Nov", "count": 0}, {"date": "23 Nov", "count": 0}, {"date": "24 Nov", "count": 0}, {"date": "25 Nov", "count": 1}, {"date": "26 Nov", "count": 1}, {"date": "27 Nov", "count": 1}, {"date": "28 Nov", "count": 11}, {"date": "29 Nov", "count": 15}, {"date": "30 Nov", "count": 10}];</script>
   
   <script>
     (function () {
@@ -398,6 +545,43 @@
 
       wireExisting();
       applyState();
+    })();
+  </script>
+
+  
+  <script>
+    (function () {
+      var series = window.__SOFIA_DAY_SERIES__ || [];
+      var ranges = { "7d": 7, "28d": 28, "all": series.length };
+      var currentRange = "7d";
+
+      function renderChart() {
+        var n = ranges[currentRange];
+        var slice = series.slice(series.length - n);
+        var max = Math.max(1, Math.max.apply(null, slice.map(function (d) { return d.count; })));
+        var chart = document.getElementById("activity-chart");
+        chart.innerHTML = "";
+        slice.forEach(function (d) {
+          var bar = document.createElement("div");
+          bar.className = "bar";
+          bar.style.height = Math.max(2, Math.round((d.count / max) * 100)) + "%";
+          bar.title = d.date + ": " + d.count + " action" + (d.count === 1 ? "" : "s");
+          if (d.count === 0) bar.classList.add("bar-empty");
+          chart.appendChild(bar);
+        });
+      }
+
+      document.querySelectorAll(".range-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentRange = btn.dataset.range;
+          document.querySelectorAll(".range-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderChart();
+        });
+      });
+
+      renderChart();
     })();
   </script>
 
