@@ -14,7 +14,9 @@
   .column { background: #ebecf0; border-radius: 8px; padding: 10px; min-width: 280px; max-width: 320px; flex-shrink: 0; }
   .column h2 { font-size: 14px; margin: 4px 8px 10px; color: #42526e; }
   .count { background: #c1c7d0; border-radius: 10px; padding: 1px 7px; font-size: 12px; margin-left: 4px; }
-  .card { background: white; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  .card { background: white; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.15); cursor: grab; }
+  .card.dragging { opacity: 0.4; }
+  .card-list.drag-over { background: #dfe1e6; border-radius: 6px; }
   .card-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
   .card-blurb { font-size: 12.5px; color: #44546f; margin-bottom: 8px; line-height: 1.4; }
   .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -28,13 +30,14 @@
     <img src="sofia-avatar.jpg" class="avatar" alt="Sofia">
     <h1>Sofia's Workload</h1>
   </div>
-  <div class="updated">Last updated: 30 Nov 2026, 16:50 UTC</div>
+  <div class="updated">Last updated: 30 Nov 2026, 16:53 UTC</div>
   <div class="board">
     
-        <div class="column">
+        <div class="column" data-col="AgLand Business">
           <h2>AgLand Business <span class="count">4</span></h2>
+          <div class="card-list">
           
-            <div class="card">
+            <div class="card" draggable="true" data-id="39036e8f69a8">
               <div class="card-title">API billing-cycle spend watch</div>
               <div class="card-blurb">Every day at 8am, checks API spend this billing cycle. Only messages you if you've crossed a new spending threshold.</div>
               <div class="card-meta">
@@ -46,7 +49,7 @@
                 <div>Next run: 01 Dec 2026, 08:00 UTC</div>
               </div>
             </div>
-            <div class="card">
+            <div class="card" draggable="true" data-id="7c432139bf5b">
               <div class="card-title">AgLand sent-mail logger</div>
               <div class="card-blurb">Every day at 1:30am, checks which business emails went out and logs new outside contacts for tracking.</div>
               <div class="card-meta">
@@ -58,7 +61,7 @@
                 <div>Next run: 01 Dec 2026, 01:30 UTC</div>
               </div>
             </div>
-            <div class="card">
+            <div class="card" draggable="true" data-id="8d6c7c377444">
               <div class="card-title">Silent task triage (AgLand EA)</div>
               <div class="card-blurb">Every 2 hours (8am-6pm), tidies your task lists, syncs due dates with your calendar, drafts what she safely can, and reorders by priority. Silent unless something is truly urgent.</div>
               <div class="card-meta">
@@ -70,7 +73,7 @@
                 <div>Next run: 30 Nov 2026, 18:00 UTC</div>
               </div>
             </div>
-            <div class="card">
+            <div class="card" draggable="true" data-id="973b8aed17fb">
               <div class="card-title">Sofia Dashboard Publisher</div>
               <div class="card-blurb">Every hour, regenerates and publishes this very dashboard. No LLM involved — pure script, zero token cost.</div>
               <div class="card-meta">
@@ -82,11 +85,13 @@
                 <div>Next run: 30 Nov 2026, 17:37 UTC</div>
               </div>
             </div>
+          </div>
         </div>
-        <div class="column">
+        <div class="column" data-col="Middle Cottage">
           <h2>Middle Cottage <span class="count">5</span></h2>
+          <div class="card-list">
           
-            <div class="card">
+            <div class="card" draggable="true" data-id="755ee310c975">
               <div class="card-title">Bookings - Calendar Sync</div>
               <div class="card-blurb">Every Thursday at 9am, checks for new Sykes booking emails and adds them to your calendar, moving maintenance tasks earlier if they'd clash with a new booking.</div>
               <div class="card-meta">
@@ -98,7 +103,7 @@
                 <div>Next run: 03 Dec 2026, 09:00 UTC</div>
               </div>
             </div>
-            <div class="card">
+            <div class="card" draggable="true" data-id="725c25bdad8a">
               <div class="card-title">Heating - Check-in</div>
               <div class="card-blurb">Every day at 12pm: if a guest checks in today and the house is under 18°C, turns the heating on.</div>
               <div class="card-meta">
@@ -110,7 +115,7 @@
                 <div>Next run: 01 Dec 2026, 12:00 UTC</div>
               </div>
             </div>
-            <div class="card">
+            <div class="card" draggable="true" data-id="9fe89f5a12a3">
               <div class="card-title">Heating - Check-out</div>
               <div class="card-blurb">Every day at 9am: if a guest checks out today, turns the heating off.</div>
               <div class="card-meta">
@@ -122,7 +127,7 @@
                 <div>Next run: 01 Dec 2026, 09:00 UTC</div>
               </div>
             </div>
-            <div class="card">
+            <div class="card" draggable="true" data-id="eff4b08f5a8d">
               <div class="card-title">Heating - Ongoing Stay Checks</div>
               <div class="card-blurb">Every 2 hours during an active booking, checks the thermostat and stops energy waste — flags you if a guest keeps cranking the heat too high.</div>
               <div class="card-meta">
@@ -134,7 +139,7 @@
                 <div>Next run: 30 Nov 2026, 17:26 UTC</div>
               </div>
             </div>
-            <div class="card">
+            <div class="card" draggable="true" data-id="d4bb2acbf468">
               <div class="card-title">Heating - Overnight Checks</div>
               <div class="card-blurb">Every hour, 11pm-6am, during an active booking: turns the heating off for the night as soon as the house hits 16°C, rechecking hourly so it's never left heating unmonitored.</div>
               <div class="card-meta">
@@ -146,7 +151,91 @@
                 <div>Next run: 30 Nov 2026, 23:00 UTC</div>
               </div>
             </div>
+          </div>
         </div>
   </div>
+  
+  <script>
+    (function () {
+      var STORAGE_KEY = "sofiaCardOrder";
+
+      function loadOrder() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+        catch (e) { return {}; }
+      }
+
+      function saveOrder() {
+        var order = {};
+        document.querySelectorAll(".card-list").forEach(function (list) {
+          var col = list.closest(".column").dataset.col;
+          order[col] = Array.prototype.map.call(
+            list.querySelectorAll(".card"), function (c) { return c.dataset.id; }
+          );
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(order));
+      }
+
+      function applySavedOrder() {
+        var order = loadOrder();
+        document.querySelectorAll(".card-list").forEach(function (list) {
+          var col = list.closest(".column").dataset.col;
+          var ids = order[col];
+          if (!ids) return;
+          ids.forEach(function (id) {
+            var card = list.querySelector('.card[data-id="' + id + '"]');
+            if (card) list.appendChild(card);
+          });
+        });
+      }
+
+      function getDragAfterElement(list, y) {
+        var cards = Array.prototype.slice.call(list.querySelectorAll(".card:not(.dragging)"));
+        var closest = { offset: Number.NEGATIVE_INFINITY, element: null };
+        cards.forEach(function (child) {
+          var box = child.getBoundingClientRect();
+          var offset = y - box.top - box.height / 2;
+          if (offset < 0 && offset > closest.offset) {
+            closest = { offset: offset, element: child };
+          }
+        });
+        return closest.element;
+      }
+
+      function initDragAndDrop() {
+        document.querySelectorAll(".card").forEach(function (card) {
+          card.addEventListener("dragstart", function () {
+            card.classList.add("dragging");
+          });
+          card.addEventListener("dragend", function () {
+            card.classList.remove("dragging");
+            saveOrder();
+          });
+        });
+
+        document.querySelectorAll(".card-list").forEach(function (list) {
+          list.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            list.classList.add("drag-over");
+            var dragging = document.querySelector(".card.dragging");
+            if (!dragging) return;
+            var after = getDragAfterElement(list, e.clientY);
+            if (after == null) list.appendChild(dragging);
+            else list.insertBefore(dragging, after);
+          });
+          list.addEventListener("dragleave", function () {
+            list.classList.remove("drag-over");
+          });
+          list.addEventListener("drop", function (e) {
+            e.preventDefault();
+            list.classList.remove("drag-over");
+          });
+        });
+      }
+
+      applySavedOrder();
+      initDragAndDrop();
+    })();
+  </script>
+
 </body>
 </html>
