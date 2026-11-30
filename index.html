@@ -13,7 +13,9 @@
   .updated { color: #5e6c84; font-size: 13px; margin-bottom: 20px; }
   .board { display: flex; gap: 16px; overflow-x: auto; align-items: flex-start; }
   .column { background: #ebecf0; border-radius: 8px; padding: 10px; min-width: 280px; max-width: 320px; flex-shrink: 0; }
-  .column-header { display: flex; align-items: center; gap: 6px; margin: 4px 4px 10px; cursor: grab; }
+  .column-header { display: flex; align-items: center; gap: 6px; margin: 4px 4px 10px; }
+  .drag-handle { cursor: grab; color: #8993a4; font-size: 16px; line-height: 1; padding: 0 2px; }
+  .drag-handle:hover { color: #42526e; }
   .column.dragging-col { opacity: 0.4; }
   .list-title { font-size: 14px; font-weight: 600; color: #42526e; border-radius: 3px; padding: 1px 4px; margin-left: -4px; flex: 1; }
   .list-title:hover { background: #dfe1e6; cursor: text; }
@@ -53,6 +55,7 @@
   .chart-tooltip { position: absolute; background: #172b4d; color: white; font-size: 11px; padding: 3px 8px; border-radius: 4px; pointer-events: none; z-index: 50; white-space: nowrap; }
   .manual-tag { font-size: 9px; font-weight: 600; color: #974f0c; background: #fff0b3; border-radius: 3px; padding: 1px 5px; margin-left: 4px; text-transform: uppercase; }
   .log-card { max-height: 420px; overflow-y: auto; }
+  .chart-caption, .log-caption { font-size: 10.5px; color: #97a0af; margin-top: 8px; line-height: 1.3; }
   .log-list { margin-top: 10px; }
   .log-row { padding: 8px 0; border-bottom: 1px solid #eee; }
   .log-row:last-child { border-bottom: none; }
@@ -68,13 +71,14 @@
     <img src="sofia-avatar.jpg" class="avatar" alt="Sofia">
     <h1>Sofia's Workload</h1>
   </div>
-  <div class="updated">Last updated: 30 Nov 2026, 17:45 UTC</div>
+  <div class="updated">Last updated: 30 Nov 2026, 17:54 UTC</div>
   <div class="layout">
     <div class="board-scroll">
       <div class="board">
         
         <div class="column" data-col="AgLand Business">
-          <div class="column-header" draggable="true">
+          <div class="column-header">
+            <span class="drag-handle" draggable="true" title="Drag to reorder this list">&#10303;</span>
             <span class="list-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename this list">AgLand Business</span>
             <span class="count" draggable="false">4</span>
           </div>
@@ -131,7 +135,8 @@
           </div>
         </div>
         <div class="column" data-col="Middle Cottage">
-          <div class="column-header" draggable="true">
+          <div class="column-header">
+            <span class="drag-handle" draggable="true" title="Drag to reorder this list">&#10303;</span>
             <span class="list-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename this list">Middle Cottage</span>
             <span class="count" draggable="false">5</span>
           </div>
@@ -215,9 +220,11 @@
             </div>
             <div id="activity-chart" class="chart"></div>
             <div id="activity-labels" class="chart-labels"></div>
+            <div class="chart-caption">Counts checks where something actually changed - not every check Sofia ran.</div>
           </div>
           <div class="sidebar-card log-card">
             <h2>Recent Actions</h2>
+            <div class="log-caption">Every check, including ones with nothing to report.</div>
             <div class="log-list">
               
           <div class="log-row">
@@ -365,7 +372,13 @@
 
         var header = document.createElement("div");
         header.className = "column-header";
-        header.draggable = true;
+
+        var handle = document.createElement("span");
+        handle.className = "drag-handle";
+        handle.draggable = true;
+        handle.title = "Drag to reorder this list";
+        handle.textContent = "\u283f";
+        header.appendChild(handle);
 
         var title = document.createElement("span");
         title.className = "list-title";
@@ -417,12 +430,13 @@
       }
 
       function wireColumnDrag(col) {
-        var header = col.querySelector(".column-header");
-        header.addEventListener("dragstart", function (e) {
+        var handle = col.querySelector(".drag-handle");
+        handle.addEventListener("dragstart", function (e) {
           col.classList.add("dragging-col");
           e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", col.dataset.col);
         });
-        header.addEventListener("dragend", function () {
+        handle.addEventListener("dragend", function () {
           col.classList.remove("dragging-col");
           saveListOrder();
         });
@@ -517,7 +531,10 @@
       }
 
       function wireCard(card) {
-        card.addEventListener("dragstart", function () { card.classList.add("dragging"); });
+        card.addEventListener("dragstart", function (e) {
+          card.classList.add("dragging");
+          e.dataTransfer.setData("text/plain", card.dataset.id);
+        });
         card.addEventListener("dragend", function () {
           card.classList.remove("dragging");
           saveOrder();
