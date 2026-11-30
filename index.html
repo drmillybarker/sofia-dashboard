@@ -13,7 +13,8 @@
   .updated { color: #5e6c84; font-size: 13px; margin-bottom: 20px; }
   .board { display: flex; gap: 16px; overflow-x: auto; align-items: flex-start; }
   .column { background: #ebecf0; border-radius: 8px; padding: 10px; min-width: 280px; max-width: 320px; flex-shrink: 0; }
-  .column-header { display: flex; align-items: center; gap: 6px; margin: 4px 4px 10px; }
+  .column-header { display: flex; align-items: center; gap: 6px; margin: 4px 4px 10px; cursor: grab; }
+  .column.dragging-col { opacity: 0.4; }
   .list-title { font-size: 14px; font-weight: 600; color: #42526e; border-radius: 3px; padding: 1px 4px; margin-left: -4px; flex: 1; }
   .list-title:hover { background: #dfe1e6; cursor: text; }
   .list-title:focus { outline: 2px solid #4c9aff; background: white; }
@@ -45,8 +46,12 @@
   .range-btn { border: none; background: transparent; font-size: 11px; padding: 3px 8px; border-radius: 5px; cursor: pointer; color: #5e6c84; }
   .range-btn.active { background: white; color: #172b4d; box-shadow: 0 1px 2px rgba(0,0,0,0.2); font-weight: 600; }
   .chart { display: flex; align-items: flex-end; gap: 2px; height: 100px; }
-  .bar { flex: 1; background: #4c9aff; border-radius: 2px 2px 0 0; min-height: 2px; }
+  .bar { flex: 1; background: #4c9aff; border-radius: 2px 2px 0 0; min-height: 2px; cursor: default; }
   .bar-empty { background: #dfe1e6; }
+  .chart-labels { display: flex; gap: 2px; margin-top: 4px; }
+  .bar-label { flex: 1; text-align: center; font-size: 9px; color: #97a0af; }
+  .chart-tooltip { position: absolute; background: #172b4d; color: white; font-size: 11px; padding: 3px 8px; border-radius: 4px; pointer-events: none; z-index: 50; white-space: nowrap; }
+  .manual-tag { font-size: 9px; font-weight: 600; color: #974f0c; background: #fff0b3; border-radius: 3px; padding: 1px 5px; margin-left: 4px; text-transform: uppercase; }
   .log-card { max-height: 420px; overflow-y: auto; }
   .log-list { margin-top: 10px; }
   .log-row { padding: 8px 0; border-bottom: 1px solid #eee; }
@@ -63,15 +68,15 @@
     <img src="sofia-avatar.jpg" class="avatar" alt="Sofia">
     <h1>Sofia's Workload</h1>
   </div>
-  <div class="updated">Last updated: 30 Nov 2026, 17:37 UTC</div>
+  <div class="updated">Last updated: 30 Nov 2026, 17:45 UTC</div>
   <div class="layout">
     <div class="board-scroll">
       <div class="board">
         
         <div class="column" data-col="AgLand Business">
-          <div class="column-header">
-            <span class="list-title" contenteditable="true" spellcheck="false" title="Click to rename this list">AgLand Business</span>
-            <span class="count">4</span>
+          <div class="column-header" draggable="true">
+            <span class="list-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename this list">AgLand Business</span>
+            <span class="count" draggable="false">4</span>
           </div>
           <div class="card-list">
           
@@ -119,16 +124,16 @@
                 <span class="schedule">every 60m</span>
               </div>
               <div class="card-times">
-                <div>Last run: 30 Nov 2026, 16:37 UTC</div>
+                <div>Last run: 30 Nov 2026, 17:37 UTC</div>
                 <div>Next run: 30 Nov 2026, 18:37 UTC</div>
               </div>
             </div>
           </div>
         </div>
         <div class="column" data-col="Middle Cottage">
-          <div class="column-header">
-            <span class="list-title" contenteditable="true" spellcheck="false" title="Click to rename this list">Middle Cottage</span>
-            <span class="count">5</span>
+          <div class="column-header" draggable="true">
+            <span class="list-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename this list">Middle Cottage</span>
+            <span class="count" draggable="false">5</span>
           </div>
           <div class="card-list">
           
@@ -203,35 +208,41 @@
             <div class="sidebar-header">
               <h2>Activity</h2>
               <div class="range-switcher">
-                <button class="range-btn active" data-range="7d">7d</button>
-                <button class="range-btn" data-range="28d">28d</button>
+                <button class="range-btn active" data-range="week">Week</button>
+                <button class="range-btn" data-range="month">Month</button>
                 <button class="range-btn" data-range="all">All</button>
               </div>
             </div>
             <div id="activity-chart" class="chart"></div>
+            <div id="activity-labels" class="chart-labels"></div>
           </div>
           <div class="sidebar-card log-card">
             <h2>Recent Actions</h2>
             <div class="log-list">
               
           <div class="log-row">
+            <div class="log-job">Sofia Dashboard Publisher</div>
+            <div class="log-text">(No Action Taken)</div>
+            <div class="log-when">30 Nov, 17:37</div>
+          </div>
+          <div class="log-row">
             <div class="log-job">Heating - Ongoing Stay Checks</div>
             <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 17:27</div>
           </div>
           <div class="log-row">
-            <div class="log-job">Sofia Dashboard Publisher</div>
-            <div class="log-text"># Cron Job: Sofia Dashboard Publisher</div>
+            <div class="log-job">Sofia Dashboard Publisher <span class="manual-tag">manual trigger</span></div>
+            <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 16:37</div>
           </div>
           <div class="log-row">
-            <div class="log-job">Heating - Overnight Checks</div>
+            <div class="log-job">Heating - Overnight Checks <span class="manual-tag">manual trigger</span></div>
             <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 16:28</div>
           </div>
           <div class="log-row">
             <div class="log-job">Silent task triage (AgLand EA)</div>
-            <div class="log-text">The reordering is not working as expected via the API. This is a known limitation. Let me still document the actual state and note what I ac</div>
+            <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 16:04</div>
           </div>
           <div class="log-row">
@@ -240,23 +251,23 @@
             <div class="log-when">30 Nov, 15:26</div>
           </div>
           <div class="log-row">
-            <div class="log-job">Heating - Ongoing Stay Checks</div>
+            <div class="log-job">Heating - Ongoing Stay Checks <span class="manual-tag">manual trigger</span></div>
             <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 15:24</div>
           </div>
           <div class="log-row">
-            <div class="log-job">Heating - Check-out</div>
+            <div class="log-job">Heating - Check-out <span class="manual-tag">manual trigger</span></div>
             <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 14:42</div>
           </div>
           <div class="log-row">
-            <div class="log-job">Heating - Check-in</div>
+            <div class="log-job">Heating - Check-in <span class="manual-tag">manual trigger</span></div>
             <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 14:42</div>
           </div>
           <div class="log-row">
             <div class="log-job">Silent task triage (AgLand EA)</div>
-            <div class="log-text">Perfect. The situation is clear and stable. The system state has not changed since the 12:00 UTC run. No new actionable items, no new emails</div>
+            <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 14:02</div>
           </div>
           <div class="log-row">
@@ -266,12 +277,13 @@
           </div>
           <div class="log-row">
             <div class="log-job">Silent task triage (AgLand EA)</div>
-            <div class="log-text">Perfect. The system is completely clean — no new actionable email, inbox is empty, all tasks have due dates. The email patterns returned err</div>
+            <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 12:01</div>
           </div>
           <div class="log-row failed">
             <div class="log-job">Heating - Check-in</div>
-            <div class="log-text">[CRON_FAILURE]</div>
+            <div class="log-text">**Blocker**: This cron task requires access to:
+1. **Milly's Google Calendar** to query for a "Middle Cottage" check-in event today (Nov 30,</div>
             <div class="log-when">30 Nov, 12:01</div>
           </div>
           <div class="log-row">
@@ -281,7 +293,7 @@
           </div>
           <div class="log-row">
             <div class="log-job">Silent task triage (AgLand EA)</div>
-            <div class="log-text">Perfect. System state summary:</div>
+            <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 10:02</div>
           </div>
           <div class="log-row">
@@ -296,12 +308,12 @@
           </div>
           <div class="log-row">
             <div class="log-job">Silent task triage (AgLand EA)</div>
-            <div class="log-text">Perfect. The system is in a good, stable state with no actionable items to pick up this run. Per the task-triage skill rules, when there's n</div>
+            <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 08:01</div>
           </div>
           <div class="log-row">
             <div class="log-job">API billing-cycle spend watch</div>
-            <div class="log-text"># Cron Job: API billing-cycle spend watch</div>
+            <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 08:00</div>
           </div>
           <div class="log-row">
@@ -309,16 +321,11 @@
             <div class="log-text">(No Action Taken)</div>
             <div class="log-when">30 Nov, 07:22</div>
           </div>
-          <div class="log-row">
-            <div class="log-job">Heating - Ongoing Stay Checks</div>
-            <div class="log-text">(No Action Taken)</div>
-            <div class="log-when">30 Nov, 05:21</div>
-          </div>
             </div>
           </div>
         </div>
   </div>
-  <script>window.__SOFIA_DAY_SERIES__ = [{"date": "02 Sep", "count": 0}, {"date": "03 Sep", "count": 0}, {"date": "04 Sep", "count": 0}, {"date": "05 Sep", "count": 0}, {"date": "06 Sep", "count": 0}, {"date": "07 Sep", "count": 0}, {"date": "08 Sep", "count": 0}, {"date": "09 Sep", "count": 0}, {"date": "10 Sep", "count": 0}, {"date": "11 Sep", "count": 0}, {"date": "12 Sep", "count": 0}, {"date": "13 Sep", "count": 0}, {"date": "14 Sep", "count": 0}, {"date": "15 Sep", "count": 0}, {"date": "16 Sep", "count": 0}, {"date": "17 Sep", "count": 0}, {"date": "18 Sep", "count": 0}, {"date": "19 Sep", "count": 0}, {"date": "20 Sep", "count": 0}, {"date": "21 Sep", "count": 0}, {"date": "22 Sep", "count": 0}, {"date": "23 Sep", "count": 0}, {"date": "24 Sep", "count": 0}, {"date": "25 Sep", "count": 0}, {"date": "26 Sep", "count": 0}, {"date": "27 Sep", "count": 0}, {"date": "28 Sep", "count": 0}, {"date": "29 Sep", "count": 0}, {"date": "30 Sep", "count": 0}, {"date": "01 Oct", "count": 0}, {"date": "02 Oct", "count": 0}, {"date": "03 Oct", "count": 0}, {"date": "04 Oct", "count": 0}, {"date": "05 Oct", "count": 0}, {"date": "06 Oct", "count": 0}, {"date": "07 Oct", "count": 0}, {"date": "08 Oct", "count": 0}, {"date": "09 Oct", "count": 0}, {"date": "10 Oct", "count": 0}, {"date": "11 Oct", "count": 0}, {"date": "12 Oct", "count": 0}, {"date": "13 Oct", "count": 0}, {"date": "14 Oct", "count": 0}, {"date": "15 Oct", "count": 0}, {"date": "16 Oct", "count": 0}, {"date": "17 Oct", "count": 0}, {"date": "18 Oct", "count": 0}, {"date": "19 Oct", "count": 0}, {"date": "20 Oct", "count": 0}, {"date": "21 Oct", "count": 0}, {"date": "22 Oct", "count": 0}, {"date": "23 Oct", "count": 0}, {"date": "24 Oct", "count": 0}, {"date": "25 Oct", "count": 0}, {"date": "26 Oct", "count": 0}, {"date": "27 Oct", "count": 0}, {"date": "28 Oct", "count": 0}, {"date": "29 Oct", "count": 0}, {"date": "30 Oct", "count": 0}, {"date": "31 Oct", "count": 0}, {"date": "01 Nov", "count": 0}, {"date": "02 Nov", "count": 0}, {"date": "03 Nov", "count": 0}, {"date": "04 Nov", "count": 0}, {"date": "05 Nov", "count": 0}, {"date": "06 Nov", "count": 0}, {"date": "07 Nov", "count": 0}, {"date": "08 Nov", "count": 0}, {"date": "09 Nov", "count": 0}, {"date": "10 Nov", "count": 0}, {"date": "11 Nov", "count": 0}, {"date": "12 Nov", "count": 0}, {"date": "13 Nov", "count": 0}, {"date": "14 Nov", "count": 0}, {"date": "15 Nov", "count": 0}, {"date": "16 Nov", "count": 0}, {"date": "17 Nov", "count": 0}, {"date": "18 Nov", "count": 0}, {"date": "19 Nov", "count": 0}, {"date": "20 Nov", "count": 0}, {"date": "21 Nov", "count": 0}, {"date": "22 Nov", "count": 0}, {"date": "23 Nov", "count": 0}, {"date": "24 Nov", "count": 0}, {"date": "25 Nov", "count": 1}, {"date": "26 Nov", "count": 1}, {"date": "27 Nov", "count": 1}, {"date": "28 Nov", "count": 11}, {"date": "29 Nov", "count": 15}, {"date": "30 Nov", "count": 10}];</script>
+  <script>window.__SOFIA_COUNTS__ = {"2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 4}; window.__SOFIA_TODAY__ = '2026-11-30';</script>
   
   <script>
     (function () {
@@ -337,9 +344,10 @@
           s.extraLists = s.extraLists || [];
           s.cardOrder = s.cardOrder || {};
           s.cardNames = s.cardNames || {};
+          s.listOrder = s.listOrder || [];
           return s;
         } catch (e) {
-          return { listNames: {}, extraLists: [], cardOrder: {}, cardNames: {} };
+          return { listNames: {}, extraLists: [], cardOrder: {}, cardNames: {}, listOrder: [] };
         }
       }
 
@@ -357,22 +365,26 @@
 
         var header = document.createElement("div");
         header.className = "column-header";
+        header.draggable = true;
 
         var title = document.createElement("span");
         title.className = "list-title";
         title.contentEditable = "true";
         title.spellcheck = false;
+        title.draggable = false;
         title.title = "Click to rename this list";
         title.textContent = name;
         header.appendChild(title);
 
         var count = document.createElement("span");
         count.className = "count";
+        count.draggable = false;
         header.appendChild(count);
 
         if (isCustom) {
           var del = document.createElement("span");
           del.className = "delete-list";
+          del.draggable = false;
           del.textContent = "\u00d7";
           del.title = "Delete this list (must be empty)";
           header.appendChild(del);
@@ -399,9 +411,50 @@
 
         wireTitle(title, colId);
         wireList(list);
+        wireColumnDrag(col);
         refreshCount(col);
         return col;
       }
+
+      function wireColumnDrag(col) {
+        var header = col.querySelector(".column-header");
+        header.addEventListener("dragstart", function (e) {
+          col.classList.add("dragging-col");
+          e.dataTransfer.effectAllowed = "move";
+        });
+        header.addEventListener("dragend", function () {
+          col.classList.remove("dragging-col");
+          saveListOrder();
+        });
+      }
+
+      function getColAfterElement(x) {
+        var cols = Array.prototype.slice.call(board.querySelectorAll(".column:not(.dragging-col)"));
+        var closest = { offset: Number.NEGATIVE_INFINITY, element: null };
+        cols.forEach(function (col) {
+          var box = col.getBoundingClientRect();
+          var offset = x - box.left - box.width / 2;
+          if (offset < 0 && offset > closest.offset) closest = { offset: offset, element: col };
+        });
+        return closest.element;
+      }
+
+      function saveListOrder() {
+        var state = loadState();
+        state.listOrder = Array.prototype.map.call(
+          board.querySelectorAll(".column"), function (c) { return c.dataset.col; }
+        );
+        saveState(state);
+      }
+
+      board.addEventListener("dragover", function (e) {
+        var draggingCol = board.querySelector(".column.dragging-col");
+        if (!draggingCol) return;
+        e.preventDefault();
+        var after = getColAfterElement(e.clientX);
+        if (after == null) board.insertBefore(draggingCol, addListBtn);
+        else board.insertBefore(draggingCol, after);
+      });
 
       function refreshCount(col) {
         var n = col.querySelectorAll(".card").length;
@@ -493,6 +546,12 @@
           }
         });
 
+        // 1.5 apply saved list order (left-to-right)
+        state.listOrder.forEach(function (colId) {
+          var col = document.querySelector('.column[data-col="' + colId + '"]');
+          if (col) board.insertBefore(col, addListBtn);
+        });
+
         // 2. apply renamed list titles (defaults + custom)
         document.querySelectorAll(".column").forEach(function (col) {
           var colId = col.dataset.col;
@@ -525,6 +584,7 @@
         document.querySelectorAll(".column").forEach(function (col) {
           wireTitle(col.querySelector(".list-title"), col.dataset.col);
           wireList(col.querySelector(".card-list"));
+          wireColumnDrag(col);
         });
         document.querySelectorAll(".card").forEach(wireCard);
       }
@@ -551,23 +611,91 @@
   
   <script>
     (function () {
-      var series = window.__SOFIA_DAY_SERIES__ || [];
-      var ranges = { "7d": 7, "28d": 28, "all": series.length };
-      var currentRange = "7d";
+      var counts = window.__SOFIA_COUNTS__ || {};
+      var today = window.__SOFIA_TODAY__ ? new Date(window.__SOFIA_TODAY__ + "T00:00:00Z") : new Date();
+      var currentRange = "week";
+
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function isoDate(d) { return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); }
+      function countFor(d) { return counts[isoDate(d)] || 0; }
+
+      function buildWeekBars() {
+        // Monday-first current calendar week
+        var dow = today.getUTCDay(); // 0=Sun..6=Sat
+        var mondayOffset = (dow === 0) ? -6 : 1 - dow;
+        var monday = new Date(today);
+        monday.setUTCDate(monday.getUTCDate() + mondayOffset);
+        var labels = ["M", "T", "W", "T", "F", "S", "S"];
+        var bars = [];
+        for (var i = 0; i < 7; i++) {
+          var d = new Date(monday);
+          d.setUTCDate(d.getUTCDate() + i);
+          bars.push({ label: labels[i], count: countFor(d), tooltip: isoDate(d) });
+        }
+        return bars;
+      }
+
+      function buildMonthBars() {
+        var first = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+        var bars = [];
+        var d = new Date(first);
+        while (d <= today) {
+          bars.push({ label: String(d.getUTCDate()), count: countFor(d), tooltip: isoDate(d) });
+          d.setUTCDate(d.getUTCDate() + 1);
+        }
+        return bars;
+      }
+
+      function buildAllBars() {
+        var monthLabels = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+        var byMonth = {};
+        Object.keys(counts).forEach(function (dateStr) {
+          var ym = dateStr.slice(0, 7); // YYYY-MM
+          byMonth[ym] = (byMonth[ym] || 0) + counts[dateStr];
+        });
+        var keys = Object.keys(byMonth).sort();
+        if (keys.length === 0) {
+          var ym0 = isoDate(today).slice(0, 7);
+          keys = [ym0];
+        }
+        return keys.map(function (ym) {
+          var monthIdx = parseInt(ym.slice(5, 7), 10) - 1;
+          return { label: monthLabels[monthIdx], count: byMonth[ym] || 0, tooltip: ym };
+        });
+      }
+
+      var tooltip = document.createElement("div");
+      tooltip.className = "chart-tooltip";
+      tooltip.style.display = "none";
+      document.body.appendChild(tooltip);
 
       function renderChart() {
-        var n = ranges[currentRange];
-        var slice = series.slice(series.length - n);
-        var max = Math.max(1, Math.max.apply(null, slice.map(function (d) { return d.count; })));
+        var bars = currentRange === "week" ? buildWeekBars()
+          : currentRange === "month" ? buildMonthBars()
+          : buildAllBars();
+        var max = Math.max(1, Math.max.apply(null, bars.map(function (b) { return b.count; })));
         var chart = document.getElementById("activity-chart");
+        var labelsRow = document.getElementById("activity-labels");
         chart.innerHTML = "";
-        slice.forEach(function (d) {
+        labelsRow.innerHTML = "";
+        bars.forEach(function (b) {
           var bar = document.createElement("div");
-          bar.className = "bar";
-          bar.style.height = Math.max(2, Math.round((d.count / max) * 100)) + "%";
-          bar.title = d.date + ": " + d.count + " action" + (d.count === 1 ? "" : "s");
-          if (d.count === 0) bar.classList.add("bar-empty");
+          bar.className = "bar" + (b.count === 0 ? " bar-empty" : "");
+          bar.style.height = Math.max(2, Math.round((b.count / max) * 100)) + "%";
+          bar.addEventListener("mouseenter", function (e) {
+            tooltip.textContent = b.tooltip + ": " + b.count + " action" + (b.count === 1 ? "" : "s");
+            tooltip.style.display = "block";
+            var r = bar.getBoundingClientRect();
+            tooltip.style.left = (r.left + r.width / 2 - tooltip.offsetWidth / 2) + "px";
+            tooltip.style.top = (r.top - 28 + window.scrollY) + "px";
+          });
+          bar.addEventListener("mouseleave", function () { tooltip.style.display = "none"; });
           chart.appendChild(bar);
+
+          var lbl = document.createElement("div");
+          lbl.className = "bar-label";
+          lbl.textContent = b.label;
+          labelsRow.appendChild(lbl);
         });
       }
 
