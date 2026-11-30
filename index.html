@@ -17,7 +17,9 @@
   .card { background: white; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.15); cursor: grab; }
   .card.dragging { opacity: 0.4; }
   .card-list.drag-over { background: #dfe1e6; border-radius: 6px; }
-  .card-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .card-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; border-radius: 3px; padding: 1px 3px; margin-left: -3px; }
+  .card-title:hover { background: #f4f5f7; cursor: text; }
+  .card-title:focus { outline: 2px solid #4c9aff; background: white; }
   .card-blurb { font-size: 12.5px; color: #44546f; margin-bottom: 8px; line-height: 1.4; }
   .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
   .badge { color: white; font-size: 11px; padding: 2px 7px; border-radius: 10px; }
@@ -30,7 +32,7 @@
     <img src="sofia-avatar.jpg" class="avatar" alt="Sofia">
     <h1>Sofia's Workload</h1>
   </div>
-  <div class="updated">Last updated: 30 Nov 2026, 16:53 UTC</div>
+  <div class="updated">Last updated: 30 Nov 2026, 17:06 UTC</div>
   <div class="board">
     
         <div class="column" data-col="AgLand Business">
@@ -38,7 +40,7 @@
           <div class="card-list">
           
             <div class="card" draggable="true" data-id="39036e8f69a8">
-              <div class="card-title">API billing-cycle spend watch</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">API billing-cycle spend watch</div>
               <div class="card-blurb">Every day at 8am, checks API spend this billing cycle. Only messages you if you've crossed a new spending threshold.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
@@ -50,7 +52,7 @@
               </div>
             </div>
             <div class="card" draggable="true" data-id="7c432139bf5b">
-              <div class="card-title">AgLand sent-mail logger</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">AgLand sent-mail logger</div>
               <div class="card-blurb">Every day at 1:30am, checks which business emails went out and logs new outside contacts for tracking.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
@@ -62,7 +64,7 @@
               </div>
             </div>
             <div class="card" draggable="true" data-id="8d6c7c377444">
-              <div class="card-title">Silent task triage (AgLand EA)</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Silent task triage (AgLand EA)</div>
               <div class="card-blurb">Every 2 hours (8am-6pm), tidies your task lists, syncs due dates with your calendar, drafts what she safely can, and reorders by priority. Silent unless something is truly urgent.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
@@ -74,7 +76,7 @@
               </div>
             </div>
             <div class="card" draggable="true" data-id="973b8aed17fb">
-              <div class="card-title">Sofia Dashboard Publisher</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Sofia Dashboard Publisher</div>
               <div class="card-blurb">Every hour, regenerates and publishes this very dashboard. No LLM involved — pure script, zero token cost.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
@@ -92,7 +94,7 @@
           <div class="card-list">
           
             <div class="card" draggable="true" data-id="755ee310c975">
-              <div class="card-title">Bookings - Calendar Sync</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Bookings - Calendar Sync</div>
               <div class="card-blurb">Every Thursday at 9am, checks for new Sykes booking emails and adds them to your calendar, moving maintenance tasks earlier if they'd clash with a new booking.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#9aa0a6">⚪ never run</span>
@@ -104,7 +106,7 @@
               </div>
             </div>
             <div class="card" draggable="true" data-id="725c25bdad8a">
-              <div class="card-title">Heating - Check-in</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Heating - Check-in</div>
               <div class="card-blurb">Every day at 12pm: if a guest checks in today and the house is under 18°C, turns the heating on.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
@@ -116,7 +118,7 @@
               </div>
             </div>
             <div class="card" draggable="true" data-id="9fe89f5a12a3">
-              <div class="card-title">Heating - Check-out</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Heating - Check-out</div>
               <div class="card-blurb">Every day at 9am: if a guest checks out today, turns the heating off.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
@@ -128,7 +130,7 @@
               </div>
             </div>
             <div class="card" draggable="true" data-id="eff4b08f5a8d">
-              <div class="card-title">Heating - Ongoing Stay Checks</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Heating - Ongoing Stay Checks</div>
               <div class="card-blurb">Every 2 hours during an active booking, checks the thermostat and stops energy waste — flags you if a guest keeps cranking the heat too high.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
@@ -140,7 +142,7 @@
               </div>
             </div>
             <div class="card" draggable="true" data-id="d4bb2acbf468">
-              <div class="card-title">Heating - Overnight Checks</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Heating - Overnight Checks</div>
               <div class="card-blurb">Every hour, 11pm-6am, during an active booking: turns the heating off for the night as soon as the house hits 16°C, rechecking hourly so it's never left heating unmonitored.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
@@ -234,6 +236,52 @@
 
       applySavedOrder();
       initDragAndDrop();
+    })();
+  </script>
+  <script>
+    (function () {
+      var NAMES_KEY = "sofiaCardNames";
+
+      function loadNames() {
+        try { return JSON.parse(localStorage.getItem(NAMES_KEY)) || {}; }
+        catch (e) { return {}; }
+      }
+
+      function applySavedNames() {
+        var names = loadNames();
+        document.querySelectorAll(".card").forEach(function (card) {
+          var id = card.dataset.id;
+          if (names[id]) {
+            card.querySelector(".card-title").textContent = names[id];
+          }
+        });
+      }
+
+      function initRename() {
+        document.querySelectorAll(".card-title").forEach(function (titleEl) {
+          titleEl.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              titleEl.blur();
+            }
+          });
+          titleEl.addEventListener("blur", function () {
+            var card = titleEl.closest(".card");
+            var id = card.dataset.id;
+            var names = loadNames();
+            var text = titleEl.textContent.trim();
+            if (text) {
+              names[id] = text;
+            } else {
+              delete names[id];
+            }
+            localStorage.setItem(NAMES_KEY, JSON.stringify(names));
+          });
+        });
+      }
+
+      applySavedNames();
+      initRename();
     })();
   </script>
 
