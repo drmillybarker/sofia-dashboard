@@ -64,6 +64,28 @@
   .log-text { font-size: 12.5px; color: #44546f; margin: 2px 0; }
   .log-when { font-size: 10.5px; color: #97a0af; }
   .log-empty { font-size: 12.5px; color: #97a0af; margin-top: 10px; }
+
+  @media (max-width: 760px) {
+    html, body { overflow-x: hidden; }
+    body { padding: 12px; }
+    .header { gap: 8px; margin-bottom: 2px; }
+    .avatar { width: 34px; height: 34px; }
+    h1 { font-size: 17px; }
+    .updated { font-size: 10.5px; margin-bottom: 12px; }
+    .layout { flex-direction: column; gap: 14px; }
+    .board-scroll { width: 100%; margin: 0 -12px; padding: 0 12px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    .board { gap: 10px; }
+    .column { min-width: 78vw; max-width: 82vw; scroll-snap-align: start; padding: 8px; }
+    .add-list-btn { min-width: 40vw; padding: 12px 14px; font-size: 13px; }
+    .sidebar { width: 100%; position: static; top: auto; }
+    .sidebar-card { padding: 12px; }
+    .log-card { max-height: 60vh; }
+    /* Bigger touch targets for things meant to be tapped/dragged on a phone */
+    .drag-handle { font-size: 20px; padding: 4px 6px; }
+    .delete-list { font-size: 20px; padding: 4px 8px; }
+    .range-btn { padding: 6px 10px; font-size: 12px; }
+    .card { padding: 12px 14px; }
+  }
 </style>
 </head>
 <body>
@@ -71,7 +93,7 @@
     <img src="sofia-avatar.jpg" class="avatar" alt="Sofia">
     <h1>Sofia's Workload</h1>
   </div>
-  <div class="updated">Last updated: 01 Dec 2026, 19:02 UTC</div>
+  <div class="updated">Last updated: 01 Dec 2026, 19:27 UTC</div>
   <div class="layout">
     <div class="board-scroll">
       <div class="board">
@@ -128,7 +150,7 @@
                 <span class="schedule">every 60m</span>
               </div>
               <div class="card-times">
-                <div>Last run: 01 Dec 2026, 18:01 UTC</div>
+                <div>Last run: 01 Dec 2026, 19:02 UTC</div>
                 <div>Next run: 01 Dec 2026, 20:02 UTC</div>
               </div>
             </div>
@@ -228,6 +250,11 @@
             <div class="log-list">
               
           <div class="log-row">
+            <div class="log-job" data-job-id="973b8aed17fb"><span class="log-job-name">Sofia Dashboard Publisher</span></div>
+            <div class="log-text">No action needed.</div>
+            <div class="log-when">01 Dec, 19:02</div>
+          </div>
+          <div class="log-row">
             <div class="log-job" data-job-id="8d6c7c377444"><span class="log-job-name">Silent task triage (AgLand EA)</span></div>
             <div class="log-text">No action needed.</div>
             <div class="log-when">01 Dec, 18:01</div>
@@ -322,16 +349,11 @@
             <div class="log-text">No action needed.</div>
             <div class="log-when">01 Dec, 10:00</div>
           </div>
-          <div class="log-row">
-            <div class="log-job" data-job-id="973b8aed17fb"><span class="log-job-name">Sofia Dashboard Publisher</span></div>
-            <div class="log-text">No action needed.</div>
-            <div class="log-when">01 Dec, 09:53</div>
-          </div>
             </div>
           </div>
         </div>
   </div>
-  <script>window.__SOFIA_COUNTS__ = {"2026-12-01": 51, "2026-11-30": 37, "2026-11-29": 23, "2026-11-28": 11, "2026-11-27": 1, "2026-11-26": 1, "2026-11-25": 1}; window.__SOFIA_TODAY__ = '2026-12-01';</script>
+  <script>window.__SOFIA_COUNTS__ = {"2026-12-01": 52, "2026-11-30": 37, "2026-11-29": 23, "2026-11-28": 11, "2026-11-27": 1, "2026-11-26": 1, "2026-11-25": 1}; window.__SOFIA_TODAY__ = '2026-12-01';</script>
   
   <script>
     (function () {
@@ -684,6 +706,7 @@
       tooltip.className = "chart-tooltip";
       tooltip.style.display = "none";
       document.body.appendChild(tooltip);
+      document.addEventListener("touchstart", function () { tooltip.style.display = "none"; });
 
       function renderChart() {
         var bars = currentRange === "week" ? buildWeekBars()
@@ -698,14 +721,25 @@
           var bar = document.createElement("div");
           bar.className = "bar" + (b.count === 0 ? " bar-empty" : "");
           bar.style.height = Math.max(2, Math.round((b.count / max) * 100)) + "%";
-          bar.addEventListener("mouseenter", function (e) {
+          var showTip = function () {
             tooltip.textContent = b.tooltip + ": " + b.count + " check" + (b.count === 1 ? "" : "s");
             tooltip.style.display = "block";
             var r = bar.getBoundingClientRect();
-            tooltip.style.left = (r.left + r.width / 2 - tooltip.offsetWidth / 2) + "px";
+            var left = r.left + r.width / 2 - tooltip.offsetWidth / 2;
+            left = Math.max(4, Math.min(left, window.innerWidth - tooltip.offsetWidth - 4));
+            tooltip.style.left = left + "px";
             tooltip.style.top = (r.top - 28 + window.scrollY) + "px";
-          });
+          };
+          bar.addEventListener("mouseenter", showTip);
           bar.addEventListener("mouseleave", function () { tooltip.style.display = "none"; });
+          // Touch devices have no hover - tap a bar to show/hide its tooltip instead.
+          bar.addEventListener("touchstart", function (e) {
+            e.stopPropagation();
+            var wasShown = tooltip.style.display === "block" && tooltip.dataset.forBar === String(b.tooltip);
+            if (wasShown) { tooltip.style.display = "none"; return; }
+            showTip();
+            tooltip.dataset.forBar = String(b.tooltip);
+          });
           chart.appendChild(bar);
 
           var lbl = document.createElement("div");
