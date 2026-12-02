@@ -93,7 +93,7 @@
     <img src="sofia-avatar.jpg" class="avatar" alt="Sofia">
     <h1>Sofia's Workload</h1>
   </div>
-  <div class="updated">Last updated: 02 Dec 2026, 13:20 UTC</div>
+  <div class="updated">Last updated: 02 Dec 2026, 14:15 UTC</div>
   <div class="layout">
     <div class="board-scroll">
       <div class="board">
@@ -138,8 +138,8 @@
                 <span class="schedule">0 8-18/2 * * *</span>
               </div>
               <div class="card-times">
-                <div>Last run: 02 Dec 2026, 12:01 UTC</div>
-                <div>Next run: 02 Dec 2026, 14:00 UTC</div>
+                <div>Last run: 02 Dec 2026, 14:03 UTC</div>
+                <div>Next run: 02 Dec 2026, 16:00 UTC</div>
               </div>
             </div>
             <div class="card" draggable="true" data-id="973b8aed17fb">
@@ -150,7 +150,7 @@
                 <span class="schedule">every 60m</span>
               </div>
               <div class="card-times">
-                <div>Last run: 02 Dec 2026, 12:19 UTC</div>
+                <div>Last run: 02 Dec 2026, 13:20 UTC</div>
                 <div>Next run: 02 Dec 2026, 14:20 UTC</div>
               </div>
             </div>
@@ -160,7 +160,7 @@
           <div class="column-header">
             <span class="drag-handle" draggable="true" title="Drag to reorder this list">&#10303;</span>
             <span class="list-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename this list">Middle Cottage</span>
-            <span class="count" draggable="false">5</span>
+            <span class="count" draggable="false">4</span>
           </div>
           <div class="card-list">
           
@@ -178,50 +178,38 @@
             </div>
             <div class="card" draggable="true" data-id="725c25bdad8a">
               <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Heating - Check-in</div>
-              <div class="card-blurb">Every day at 12pm: if a guest checks in today and the house is under 18°C, turns the heating on.</div>
+              <div class="card-blurb">Every day at 12pm: if a guest checks in today, warms the house ahead of the 4pm arrival if it's under 18°C. Pure script, no LLM involved.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
                 <span class="schedule">every day at 12:00pm</span>
               </div>
               <div class="card-times">
-                <div>Last run: 02 Dec 2026, 12:00 UTC</div>
+                <div>Last run: 02 Dec 2026, 14:14 UTC</div>
                 <div>Next run: 03 Dec 2026, 12:00 UTC</div>
               </div>
             </div>
             <div class="card" draggable="true" data-id="9fe89f5a12a3">
               <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Heating - Check-out</div>
-              <div class="card-blurb">Every day at 9am: if a guest checks out today, turns the heating off.</div>
+              <div class="card-blurb">Every day at 9am: if a guest checks out today, turns the heating off regardless. Pure script, no LLM involved.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
                 <span class="schedule">every day at 9:00am</span>
               </div>
               <div class="card-times">
-                <div>Last run: 02 Dec 2026, 09:00 UTC</div>
+                <div>Last run: 02 Dec 2026, 14:14 UTC</div>
                 <div>Next run: 03 Dec 2026, 09:00 UTC</div>
               </div>
             </div>
             <div class="card" draggable="true" data-id="eff4b08f5a8d">
               <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Heating - Ongoing Stay Checks</div>
-              <div class="card-blurb">Every 2 hours during an active booking, checks the thermostat and stops energy waste — flags you if a guest keeps cranking the heat too high.</div>
+              <div class="card-blurb">Every 2 hours, but only on genuine mid-stay days (not the check-in or check-out day, which have their own dedicated checks) — manages the thermostat and flags you if a guest keeps cranking the heat too high. Skips entirely when the house is empty.</div>
               <div class="card-meta">
                 <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
                 <span class="schedule">0 0,2,4,6,8,10,12,14,16,18,20,22 * * *</span>
               </div>
               <div class="card-times">
-                <div>Last run: 02 Dec 2026, 12:00 UTC</div>
-                <div>Next run: 02 Dec 2026, 14:00 UTC</div>
-              </div>
-            </div>
-            <div class="card" draggable="true" data-id="d4bb2acbf468">
-              <div class="card-title" contenteditable="true" spellcheck="false" draggable="false" title="Click to rename (display only - doesn't rename the real job)">Heating - Overnight Checks</div>
-              <div class="card-blurb">Every hour, 11pm-6am, during an active booking: turns the heating off for the night as soon as the house hits 16°C, rechecking hourly so it's never left heating unmonitored.</div>
-              <div class="card-meta">
-                <span class="badge" style="background:#1e8e3e">🟢 healthy</span>
-                <span class="schedule">0 23,0,1,2,3,4,5,6 * * *</span>
-              </div>
-              <div class="card-times">
-                <div>Last run: 02 Dec 2026, 06:00 UTC</div>
-                <div>Next run: 02 Dec 2026, 23:00 UTC</div>
+                <div>Last run: 02 Dec 2026, 14:14 UTC</div>
+                <div>Next run: 02 Dec 2026, 16:00 UTC</div>
               </div>
             </div>
           </div>
@@ -249,6 +237,36 @@
             <div class="log-caption">Every check, including ones with nothing to report.</div>
             <div class="log-list">
               
+          <div class="log-row">
+            <div class="log-job" data-job-id="eff4b08f5a8d"><span class="log-job-name">Heating - Ongoing Stay Checks</span> <span class="manual-tag">manual trigger</span></div>
+            <div class="log-text">No action needed.</div>
+            <div class="log-when">02 Dec, 14:14</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job" data-job-id="725c25bdad8a"><span class="log-job-name">Heating - Check-in</span> <span class="manual-tag">manual trigger</span></div>
+            <div class="log-text">No action needed.</div>
+            <div class="log-when">02 Dec, 14:14</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job" data-job-id="9fe89f5a12a3"><span class="log-job-name">Heating - Check-out</span> <span class="manual-tag">manual trigger</span></div>
+            <div class="log-text">No action needed.</div>
+            <div class="log-when">02 Dec, 14:14</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job" data-job-id="8d6c7c377444"><span class="log-job-name">Silent task triage (AgLand EA)</span></div>
+            <div class="log-text">No action needed.</div>
+            <div class="log-when">02 Dec, 14:03</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job" data-job-id="eff4b08f5a8d"><span class="log-job-name">Heating - Ongoing Stay Checks</span></div>
+            <div class="log-text">No action needed.</div>
+            <div class="log-when">02 Dec, 14:00</div>
+          </div>
+          <div class="log-row">
+            <div class="log-job" data-job-id="973b8aed17fb"><span class="log-job-name">Sofia Dashboard Publisher</span></div>
+            <div class="log-text">No action needed.</div>
+            <div class="log-when">02 Dec, 13:20</div>
+          </div>
           <div class="log-row">
             <div class="log-job" data-job-id="973b8aed17fb"><span class="log-job-name">Sofia Dashboard Publisher</span></div>
             <div class="log-text">No action needed.</div>
@@ -319,41 +337,11 @@
             <div class="log-text">No action needed.</div>
             <div class="log-when">02 Dec, 08:00</div>
           </div>
-          <div class="log-row">
-            <div class="log-job" data-job-id="973b8aed17fb"><span class="log-job-name">Sofia Dashboard Publisher</span></div>
-            <div class="log-text">No action needed.</div>
-            <div class="log-when">02 Dec, 07:14</div>
-          </div>
-          <div class="log-row">
-            <div class="log-job" data-job-id="973b8aed17fb"><span class="log-job-name">Sofia Dashboard Publisher</span></div>
-            <div class="log-text">No action needed.</div>
-            <div class="log-when">02 Dec, 06:13</div>
-          </div>
-          <div class="log-row">
-            <div class="log-job" data-job-id="eff4b08f5a8d"><span class="log-job-name">Heating - Ongoing Stay Checks</span></div>
-            <div class="log-text">No action needed.</div>
-            <div class="log-when">02 Dec, 06:00</div>
-          </div>
-          <div class="log-row">
-            <div class="log-job" data-job-id="d4bb2acbf468"><span class="log-job-name">Heating - Overnight Checks</span></div>
-            <div class="log-text">No action needed.</div>
-            <div class="log-when">02 Dec, 06:00</div>
-          </div>
-          <div class="log-row">
-            <div class="log-job" data-job-id="973b8aed17fb"><span class="log-job-name">Sofia Dashboard Publisher</span></div>
-            <div class="log-text">No action needed.</div>
-            <div class="log-when">02 Dec, 05:12</div>
-          </div>
-          <div class="log-row">
-            <div class="log-job" data-job-id="d4bb2acbf468"><span class="log-job-name">Heating - Overnight Checks</span></div>
-            <div class="log-text">No action needed.</div>
-            <div class="log-when">02 Dec, 05:00</div>
-          </div>
             </div>
           </div>
         </div>
   </div>
-  <script>window.__SOFIA_COUNTS__ = {"2026-12-02": 34, "2026-12-01": 60, "2026-11-30": 37, "2026-11-29": 23, "2026-11-28": 11, "2026-11-27": 1, "2026-11-26": 1, "2026-11-25": 1}; window.__SOFIA_TODAY__ = '2026-12-02';</script>
+  <script>window.__SOFIA_COUNTS__ = {"2026-12-02": 40, "2026-12-01": 60, "2026-11-30": 37, "2026-11-29": 23, "2026-11-28": 11, "2026-11-27": 1, "2026-11-26": 1, "2026-11-25": 1}; window.__SOFIA_TODAY__ = '2026-12-02';</script>
   
   <script>
     (function () {
